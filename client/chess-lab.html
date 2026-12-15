@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light" />
+    <title>Cờ vua — Tự chơi</title>
+    <link rel="stylesheet" href="/chess-lab.css" />
+    <script src="/pieces.js" defer></script>
+    <script src="/chess-lab.js" defer></script>
+  </head>
+  <body>
+    <header class="topbar">
+      <h1>Cờ vua</h1>
+      <a href="/preview">Tổng quan</a>
+    </header>
+    <main class="workspace">
+      <section class="play-area" aria-label="Bàn cờ tự chơi">
+        <div class="board-top">
+          <span id="turn-label" role="status">Đang tải…</span>
+          <label class="toggle"
+            ><input id="show-legal" type="checkbox" checked /> Gợi ý nước
+            đi</label
+          >
+        </div>
+        <div class="clock-row" aria-label="Thời gian còn lại">
+          <div id="clock-white-card" class="clock-card">
+            <span class="clock-side"
+              ><span class="turn-disc" aria-hidden="true"></span> Trắng</span
+            ><span
+              id="clock-white"
+              class="clock-time"
+              role="timer"
+              aria-live="off"
+              >20:00</span
+            >
+          </div>
+          <div id="clock-black-card" class="clock-card">
+            <span class="clock-side"
+              ><span class="turn-disc black" aria-hidden="true"></span>
+              Đen</span
+            ><span
+              id="clock-black"
+              class="clock-time"
+              role="timer"
+              aria-live="off"
+              >20:00</span
+            >
+          </div>
+        </div>
+        <div
+          id="board"
+          class="board"
+          role="group"
+          aria-label="Bàn cờ tự chơi"
+          aria-busy="true"
+        ></div>
+        <p
+          id="position-status"
+          class="position-status"
+          role="status"
+          hidden
+        ></p>
+        <div class="toolbar">
+          <button id="undo" class="button" disabled>Hoàn tác</button>
+          <button id="flip" class="button">Đảo bàn</button>
+          <button id="resign" class="button button-danger" disabled>
+            Đầu hàng
+          </button>
+          <button id="reset" class="button">Chơi lại</button>
+        </div>
+        <p id="feedback" class="feedback" role="status" hidden></p>
+      </section>
+      <aside class="sidebar">
+        <section class="panel">
+          <h2>Ván mới</h2>
+          <label for="scenario">Thế cờ</label>
+          <select id="scenario">
+            <option value="initial">Bàn cờ ban đầu</option>
+            <option value="castle">Nhập thành</option>
+            <option value="enpassant">Bắt tốt qua đường</option>
+            <option value="promotion">Phong cấp</option>
+            <option value="pin">Quân bị ghim</option>
+            <option value="mate">Chiếu hết trong một nước</option>
+            <option value="stalemate">Hết nước đi, không bị chiếu</option>
+            <option value="seventyfive">Giới hạn 75 nước</option>
+          </select>
+          <form id="game-settings">
+            <div class="time-setting">
+              <label for="time-minutes">Phút mỗi bên</label
+              ><input
+                id="time-minutes"
+                name="minutes"
+                type="number"
+                min="0.1"
+                max="180"
+                step="0.1"
+                value="20"
+                required
+              />
+            </div>
+            <button id="start-game" type="submit" class="button button-primary">
+              Bắt đầu
+            </button>
+          </form>
+        </section>
+        <section class="panel">
+          <form id="move-form">
+            <label for="move-input">Nước đi</label>
+            <div class="move-entry">
+              <input
+                id="move-input"
+                name="move"
+                maxlength="5"
+                placeholder="e2e4"
+                title="Ví dụ: e2e4; phong cấp: a7a8q"
+                spellcheck="false"
+                autocomplete="off"
+              /><button id="move-submit" class="button" type="submit">
+                Đi
+              </button>
+            </div>
+          </form>
+        </section>
+        <section class="panel history-panel">
+          <h2>Lịch sử</h2>
+          <ol id="history" class="history">
+            <li class="empty">Chưa có nước đi.</li>
+          </ol>
+        </section>
+      </aside>
+    </main>
+    <dialog id="promotion-dialog" aria-labelledby="promotion-title">
+      <h2 id="promotion-title">Phong cấp</h2>
+      <div id="promotion-options" class="promotion-options"></div>
+      <button id="promotion-cancel" class="button">Hủy</button>
+    </dialog>
+    <dialog
+      id="result-dialog"
+      class="result-dialog"
+      aria-labelledby="result-title"
+      aria-describedby="result-reason"
+    >
+      <div id="result-symbol" class="result-symbol" aria-hidden="true"></div>
+      <h2 id="result-title">Ván đã kết thúc</h2>
+      <p id="result-reason"></p>
+      <div class="result-actions">
+        <button id="result-close" class="button">Xem bàn cờ</button
+        ><button id="result-new" class="button button-primary">Ván mới</button>
+      </div>
+    </dialog>
+    <noscript
+      ><p class="feedback error">Cần bật JavaScript để chơi.</p></noscript
+    >
+  </body>
+</html>
